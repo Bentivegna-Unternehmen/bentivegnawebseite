@@ -81,7 +81,7 @@ const initialen = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join(
 
 const faqLd = {
   '@context': 'https://schema.org', '@type': 'FAQPage',
-  mainEntity: S.faq.fragen.map((f) => ({ '@type': 'Question', name: f.frage, acceptedAnswer: { '@type': 'Answer', text: f.antwort } }))
+  mainEntity: S.faq.fragen.map((f) => ({ '@type': 'Question', name: f.frage, acceptedAnswer: { '@type': 'Answer', text: f.antwort.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') } }))
 };
 
 const UEB = [35.92, 93.58];
@@ -816,7 +816,7 @@ const geoPins = [[46.39,9.43],[44.98,19.34],[67.92,12.39],[32,25.4],[42.13,34.43
       {S.faq.fragen.map((f, i) => (
         <details class={`faq-item reveal d${Math.min(i, 3)}`} open={i === 0}>
           <summary>{f.frage} <span class="pl">+</span></summary>
-          <div class="ans">{f.antwort}</div>
+          <div class="ans" set:html={md(f.antwort).replace(/href="\//g, `href="${u('/')}`)} />
         </details>
       ))}
     </div>
