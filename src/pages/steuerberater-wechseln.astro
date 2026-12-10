@@ -1,0 +1,144 @@
+---
+// Zielseite für Anzeigen und Suchen zu „Steuerberater wechseln“. Texte: src/data/wechsel.json
+// Gestaltung: Bausteine der Beratungsangebote (src/styles/strategie.css) plus src/styles/wechsel.css.
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import D from '../data/wechsel.json';
+import { u, absUrl } from '../lib/site';
+import '../styles/strategie.css';
+import '../styles/wechsel.css';
+
+const anfrage = u('/anfrage/');
+const jsonld = [
+  {
+    '@context': 'https://schema.org', '@type': 'Service', name: 'Steuerberaterwechsel für SHK- und Elektrobetriebe', serviceType: 'Steuerberatung',
+    description: D.seo.beschreibung, url: absUrl('/steuerberater-wechseln/'),
+    provider: { '@id': absUrl('/#kanzlei') }, areaServed: 'DE'
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: D.faq.fragen.map((f) => ({ '@type': 'Question', name: f.frage, acceptedAnswer: { '@type': 'Answer', text: f.antwort } }))
+  }
+];
+---
+<Base titel={D.seo.titel} beschreibung={D.seo.beschreibung} pfad="/steuerberater-wechseln/" bodyClass="page-strategie page-wechsel" cta={{ text: 'Analysegespräch', href: anfrage }} jsonld={jsonld}>
+  <section class="ls-hero">
+    <div class="wrap ls-hero-grid">
+      <div class="ls-hero-copy">
+        <span class="eyebrow sw-eyebrow">{D.hero.eyebrow}</span>
+        <h1>{D.hero.zeile1 + ' '}<span class="ln2">{D.hero.zeile2}</span></h1>
+        <p class="ls-hero-text">{D.hero.text}</p>
+        <div class="ls-cta">
+          <a class="btn btn--gold" href={anfrage} data-track="wechsel_cta_hero">{D.hero.button_primaer} <span class="arr"></span></a>
+          <a class="btn btn--ghost" href="#ablauf">{D.hero.button_sekundaer} <span class="arr"></span></a>
+        </div>
+        <p class="sw-zusatz">{D.hero.zusatz}</p>
+        <ul class="ls-hero-punkte">
+          {D.hero.punkte.map((p) => <li><Icon name="check" />{p}</li>)}
+        </ul>
+      </div>
+      <div class="ls-hero-media">
+        <img class="ls-hero-motiv" src={u('/uploads/logos/schild-mono.svg')} alt="" aria-hidden="true" width="103" height="120">
+        <img class="ls-hero-person" src={u(D.hero.bild)} alt={D.hero.bild_alt} width="705" height="1100" fetchpriority="high">
+        <div class="ls-hero-karte">
+          <span class="ico-box"><Icon name="phone" /></span>
+          <span><b>{D.hero.karte_titel}</b><small>{D.hero.karte_text}</small></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ls-fokus sw-gruende">
+    <div class="wrap ls-fokus-grid">
+      <div class="ls-fokus-text reveal">
+        <span class="eyebrow">{D.gruende.eyebrow}</span>
+        <h2>{D.gruende.titel}</h2>
+        <p>{D.gruende.einleitung}</p>
+      </div>
+      <div class="ls-fokus-liste reveal d1">
+        <ul>{D.gruende.liste.map((t) => <li><Icon name="x" /><span>{t}</span></li>)}</ul>
+        <p class="sw-gruende-schluss">{D.gruende.schluss}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ls-ablauf" id="ablauf">
+    <div class="wrap">
+      <div class="section-head ls-head-mitte reveal">
+        <span class="eyebrow">{D.ablauf.eyebrow}</span>
+        <h2>{D.ablauf.titel}</h2>
+        <p>{D.ablauf.text}</p>
+      </div>
+      <ol class="ls-schritte sw-schritte">
+        {D.ablauf.schritte.map((s, i) => (
+          <li class={`ls-schritt reveal d${(i % 4) + 1}`}>
+            <span class="ls-nr">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{s.titel}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section ls-themen sw-zeit">
+    <div class="wrap">
+      <div class="section-head ls-head-mitte reveal">
+        <span class="eyebrow">{D.zeitpunkt.eyebrow}</span>
+        <h2>{D.zeitpunkt.titel}</h2>
+        <p>{D.zeitpunkt.text}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ls-fit">
+    <div class="wrap">
+      <div class="section-head ls-head-mitte reveal">
+        <span class="eyebrow">{D.fuer_wen.eyebrow}</span>
+        <h2>{D.fuer_wen.titel}</h2>
+        <p>{D.fuer_wen.text}</p>
+      </div>
+      <div class="ls-fit-grid">
+        <div class="ls-fit-karte ls-fit-ja reveal">
+          <h3><span class="ls-fit-ic"><Icon name="check" /></span>{D.fuer_wen.ja_titel}</h3>
+          <ul>{D.fuer_wen.ja.map((t) => <li><Icon name="check" /><span>{t}</span></li>)}</ul>
+        </div>
+        <div class="ls-fit-karte ls-fit-nein reveal d1">
+          <h3><span class="ls-fit-ic"><Icon name="x" /></span>{D.fuer_wen.nein_titel}</h3>
+          <ul>{D.fuer_wen.nein.map((t) => <li><Icon name="x" /><span>{t}</span></li>)}</ul>
+          <p class="sw-fit-schluss">{D.fuer_wen.nein_schluss}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section faq ls-faq">
+    <div class="wrap">
+      <div class="section-head ls-head-mitte reveal">
+        <span class="eyebrow">{D.faq.eyebrow}</span>
+        <h2>{D.faq.titel}</h2>
+      </div>
+      <div class="faq-list">
+        {D.faq.fragen.map((f) => (
+          <details class="faq-item reveal">
+            <summary>{f.frage} <span class="pl">+</span></summary>
+            <div class="ans">{f.antwort}</div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="ls-abschluss">
+    <div class="wrap">
+      <div class="ls-abschluss-box reveal">
+        <h2>{D.abschluss.titel}</h2>
+        <p>{D.abschluss.text}</p>
+        <div class="ls-cta ls-cta--mitte">
+          <a class="btn btn--gold" href={anfrage} data-track="wechsel_cta_abschluss">{D.abschluss.button} <span class="arr"></span></a>
+        </div>
+        <p class="sw-zusatz sw-zusatz--hell">{D.abschluss.zusatz}</p>
+      </div>
+    </div>
+  </section>
+</Base>

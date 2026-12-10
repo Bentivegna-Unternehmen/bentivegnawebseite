@@ -1,0 +1,45 @@
+/* =====================================================================
+   /steuerberater-wechseln/ : Ergänzungen zu strategie.css (Präfix .sw-)
+   ===================================================================== */
+
+/* Dachzeile ist hier ein ganzer Satz: enger gesetzt, darf umbrechen */
+.sw-eyebrow{letter-spacing:.12em;line-height:1.45;align-items:flex-start;max-width:600px}
+.sw-eyebrow::before{flex:0 0 30px;margin-top:.62em}
+
+/* Zeile unter den Knöpfen */
+.sw-zusatz{margin-top:16px;font-size:.92rem;font-weight:600;color:var(--muted);letter-spacing:.02em}
+.ls-abschluss-box .sw-zusatz--hell{margin-top:18px;font-size:.92rem;color:rgba(255,255,255,.7)}
+
+/* Gründe: Liste ohne eigene Überschrift */
+.sw-gruende .ls-fokus-liste ul{margin-top:0}
+.sw-gruende .ls-fokus-liste li>.ico{background:#fff;color:var(--taupe);border:1px solid var(--line)}
+.sw-gruende-schluss{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);font-weight:700;color:var(--navy)}
+
+/* Ablauf: fünf statt vier Schritte */
+.ls-ablauf .section-head p{max-width:620px;margin-left:auto;margin-right:auto}
+.ls-schritte.sw-schritte{grid-template-columns:repeat(5,1fr);gap:18px}
+.sw-schritte .ls-schritt{padding:28px 22px}
+.sw-schritte .ls-schritt h3{font-size:1.14rem}
+
+/* Zeitpunkt: dunkles Band mit einem Absatz */
+.sw-zeit .wrap{position:relative}
+.sw-zeit .section-head{max-width:820px;margin-bottom:0}
+.sw-zeit .section-head p{color:rgba(255,255,255,.82);font-size:1.16rem;text-wrap:pretty}
+
+/* Für wen: Einleitung mittig, Schlusssatz in der zweiten Karte */
+.ls-fit .section-head p{max-width:620px;margin-left:auto;margin-right:auto}
+.sw-fit-schluss{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-weight:600}
+
+@media (max-width:1240px){
+  .ls-schritte.sw-schritte{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:1100px){
+  .ls-schritte.sw-schritte{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .ls-schritte.sw-schritte{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .sw-eyebrow{letter-spacing:.08em;font-size:.72rem}
+  .sw-zusatz{text-align:center}
+}
