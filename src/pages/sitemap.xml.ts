@@ -7,6 +7,7 @@ export const GET: APIRoute = async () => {
   const stellen = (await getCollection('stellen')).filter((s) => s.data.aktiv);
   const seiten = [
     { p: '/', prio: '1.0' }, { p: '/karriere/', prio: '0.8' }, { p: '/anfrage/', prio: '0.8' },
+    { p: '/steuerberater-wechseln/', prio: '0.8' },
     { p: '/steuerstrategie/', prio: '0.8' }, { p: '/vermoegensstrategie/', prio: '0.8' },
     { p: '/der-chef-auf-der-baustelle/', prio: '0.8' }, { p: '/der-chef-auf-der-baustelle/selbstcheck/', prio: '0.7' },
     { p: '/hilfe-center/', prio: '0.4' }, { p: '/impressum/', prio: '0.2' }, { p: '/datenschutz/', prio: '0.2' },

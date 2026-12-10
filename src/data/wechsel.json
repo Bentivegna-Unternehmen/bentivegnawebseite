@@ -1,0 +1,91 @@
+{
+  "seo": {
+    "titel": "Steuerberater wechseln für SHK- und Elektrobetriebe | Bentivegna",
+    "beschreibung": "Steuerberater wechseln ohne Aufwand: Wir kündigen mit Vollmacht und übernehmen alle Daten. Für SHK- und Elektrobetriebe ab 1 Mio. € Umsatz."
+  },
+  "hero": {
+    "eyebrow": "Nur für Betriebe aus Sanitär, Heizung, Klima und Elektro ab 1 Mio. € Umsatz",
+    "zeile1": "STEUERBERATER WECHSELN,",
+    "zeile2": "OHNE DASS IM BETRIEB ETWAS LIEGEN BLEIBT.",
+    "text": "Du bist mit deinem Steuerberater nicht mehr zufrieden, scheust aber den Aufwand? Den nehmen wir dir ab. Mit deiner Vollmacht kündigen wir beim bisherigen Berater, fordern alle Daten und Unterlagen an und steigen dort ein, wo er aufgehört hat.",
+    "button_primaer": "Kostenloses Analysegespräch",
+    "button_sekundaer": "So läuft der Wechsel",
+    "zusatz": "Unverbindlich · kostenfrei · diskret",
+    "punkte": [
+      "Kündigung und Datenübernahme durch uns",
+      "Wechsel auch mitten im Jahr",
+      "Digital, mit festem Ansprechpartner"
+    ],
+    "bild": "/uploads/domenico-freigestellt.webp",
+    "bild_alt": "Domenico Bentivegna, Steuerberater in Überlingen",
+    "karte_titel": "Analysegespräch kostenlos",
+    "karte_text": "ca. 30 Minuten, am Telefon"
+  },
+  "gruende": {
+    "eyebrow": "Der Anlass",
+    "titel": "Woran du merkst, dass es Zeit ist",
+    "einleitung": "Niemand wechselt den Steuerberater, weil er zufrieden ist. Meist sind es dieselben Gründe:",
+    "liste": [
+      "Er meldet sich einmal im Jahr, zum Jahresabschluss.",
+      "Er bucht die Vergangenheit, aber er berät dich nicht.",
+      "Nachzahlungen kommen überraschend.",
+      "Bei § 13b und der Kalkulation deiner Baustellen bekommst du keine klare Antwort.",
+      "Dein Ansprechpartner wechselt ständig.",
+      "Du bist seit Jahren Einzelunternehmer, und über GmbH oder Holding hat nie jemand mit dir gesprochen."
+    ],
+    "schluss": "Wenn du zwei davon kennst, lohnt sich ein Gespräch."
+  },
+  "ablauf": {
+    "eyebrow": "Ablauf",
+    "titel": "So läuft der Wechsel",
+    "text": "Du unterschreibst eine Vollmacht. Um alles andere kümmern wir uns.",
+    "schritte": [
+      { "titel": "Analysegespräch", "text": "Ca. 30 Minuten, am Telefon, kostenlos: Wir klären, ob wir dir helfen können und ob wir zueinander passen." },
+      { "titel": "Erstgespräch", "text": "Ca. 1 Stunde, per Teams, kostenlos: Du lernst uns genauer kennen, und wir deine Zahlen." },
+      { "titel": "Auftrag und Vollmacht", "text": "Mit deiner Vollmacht kündigen wir beim bisherigen Berater und fordern alle Daten und Unterlagen an." },
+      { "titel": "Übergabe", "text": "Erfahrungsgemäß dauert es 2 bis 4 Wochen, bis der bisherige Berater geliefert hat. Diese Zeit nutzen wir für dein Onboarding und für die Analyse deiner Struktur." },
+      { "titel": "Start", "text": "Sobald die Daten da sind, legen wir los. Ab dann läuft deine Buchhaltung bei uns, digital und mit festem Ansprechpartner." }
+    ]
+  },
+  "zeitpunkt": {
+    "eyebrow": "Der richtige Zeitpunkt",
+    "titel": "Du musst nicht auf den Jahreswechsel warten.",
+    "text": "Viele glauben, ein Wechsel gehe nur zum 1. Januar. Uns ist ein Wechsel mitten im Jahr sogar lieber. Den Jahresabschluss für das alte Jahr machen wir am liebsten gleich selbst, denn dabei lernen wir deinen Betrieb von Grund auf kennen. So steigen wir direkt tief ein, und du bekommst früher eine Einschätzung zu deiner Struktur und deiner Steuerlast."
+  },
+  "fuer_wen": {
+    "eyebrow": "Passen wir zueinander?",
+    "titel": "Für wen wir arbeiten und für wen nicht",
+    "text": "Wir nehmen bewusst nur wenige neue Mandate an. Deshalb sind wir hier ehrlich.",
+    "ja_titel": "Wir passen zusammen, wenn …",
+    "ja": [
+      "du einen Betrieb aus Sanitär, Heizung, Klima oder Elektro und Photovoltaik führst, ab ca. 1 Mio. € Umsatz. Mitarbeiterzahl und Rechtsform sind egal.",
+      "du Beratung willst und nicht die billigste Steuererklärung.",
+      "du digital arbeitest, Termine per Teams selbstverständlich findest und deine Buchhaltung komplett in unsere Hände gibst."
+    ],
+    "nein_titel": "Wir sind der falsche Partner für …",
+    "nein": [
+      "Existenzgründer",
+      "Privatpersonen",
+      "Betriebe aus anderen Branchen",
+      "alle, die nur den günstigsten Preis suchen"
+    ],
+    "nein_schluss": "Das ist völlig in Ordnung."
+  },
+  "faq": {
+    "eyebrow": "Fragen",
+    "titel": "Fragen zum Wechsel",
+    "fragen": [
+      { "frage": "Muss ich meinem bisherigen Berater selbst kündigen?", "antwort": "Nein. Das übernehmen wir mit deiner Vollmacht, ebenso die Anforderung aller Daten und Unterlagen." },
+      { "frage": "Wie lange dauert der Wechsel?", "antwort": "Erfahrungsgemäß 2 bis 4 Wochen, bis der bisherige Berater geliefert hat. Danach starten wir sofort." },
+      { "frage": "Was passiert mit dem laufenden Jahr und dem offenen Jahresabschluss?", "antwort": "Beides übernehmen wir. Den Abschluss machen wir am liebsten selbst, weil wir deinen Betrieb dabei am schnellsten kennenlernen." },
+      { "frage": "Mein Betrieb sitzt nicht am Bodensee. Geht das trotzdem?", "antwort": "Ja. Wir arbeiten vollständig digital und betreuen Betriebe in ganz Deutschland. Termine laufen per Teams." },
+      { "frage": "Was kostet die Zusammenarbeit?", "antwort": "Das hängt von Größe und Struktur deines Betriebs ab. Die konkrete Zahl nennen wir dir im Analysegespräch." }
+    ]
+  },
+  "abschluss": {
+    "titel": "Der erste Schritt kostet dich 30 Minuten.",
+    "text": "Im kostenlosen Analysegespräch klären wir ehrlich, ob wir dir helfen können und ob wir zueinander passen. Dein bisheriger Berater erfährt davon nichts, solange du dich nicht für uns entschieden hast.",
+    "button": "Kostenloses Analysegespräch",
+    "zusatz": "Unverbindlich · kostenfrei · diskret"
+  }
+}
