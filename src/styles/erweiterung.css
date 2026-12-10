@@ -1313,3 +1313,6 @@ html.sc-an .fab--link{display:none}
 .teil-liste:has(.teil-folgt) li:not(.teil-folgt){margin-bottom:4px}
 .band-folgt{margin:34px 0 0;padding:20px 24px;border-left:4px solid var(--gold);background:var(--cream);border-radius:0 10px 10px 0;color:var(--navy);font-weight:600}
 @media(max-width:800px){.teil-liste .teil-folgt{grid-template-columns:auto 1fr;padding:10px 12px}.teil-folgt .teil-meta{display:none}}
+
+/* Links in den Antworten der häufigen Fragen (Startseite) */
+.faq .ans a{color:var(--navy);font-weight:700;border-bottom:1.5px solid var(--beige-l)}
