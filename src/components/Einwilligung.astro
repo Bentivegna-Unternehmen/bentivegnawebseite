@@ -2,7 +2,8 @@
 // Cookie-Banner (Cookiebot) und einwilligungspflichtige Dienste.
 // Solange unter „Kontakt & Einstellungen → Cookie-Banner & Tracking“ keine Cookiebot-ID steht, gibt es kein Banner, kein Google Analytics,
 // kein Google Ads und kein Meta-Pixel. Nur das Superchat-Chat-Widget lädt dann direkt; mit Cookiebot erst nach Zustimmung „Präferenzen“.
-// Mit ID: Google Consent Mode startet auf „verweigert“. Google Analytics 4 lädt erst nach Zustimmung „Statistik“,
+// Mit ID: Google Consent Mode startet für alle Signale auf „verweigert“ (nur security_storage ist freigegeben, wie von Cookiebot vorgegeben);
+// die Komfort-Signale functionality_storage und personalization_storage folgen der Zustimmung „Präferenzen“. Google Analytics 4 lädt erst nach Zustimmung „Statistik“,
 // Google Ads und Meta-Pixel erst nach Zustimmung „Marketing“ (Cookiebot im manuellen Modus, Laden über die Cookiebot-Ereignisse).
 // Google Ads zählt Conversions nur, wenn zusätzlich zur Konto-ID ein Conversion-Label hinterlegt ist: abgeschickte Anfrage und Klick auf „Gespräch buchen“
 // (Steuerstrategie, Vermögensstrategie). Gesendet wird in src/scripts/site.ts, ebenfalls nur nach Zustimmung „Marketing“.
@@ -21,7 +22,7 @@ const conv = { anfrage: (T.google_ads_conv_anfrage || '').trim(), steuer: (T.goo
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag() { dataLayer.push(arguments); }
-      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', functionality_storage: 'granted', security_storage: 'granted', wait_for_update: 500 });
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', functionality_storage: 'denied', personalization_storage: 'denied', security_storage: 'granted', wait_for_update: 500 });
       gtag('set', 'ads_data_redaction', true);
       gtag('set', 'allow_ad_personalization_signals', false);
     </script>
@@ -31,8 +32,8 @@ const conv = { anfrage: (T.google_ads_conv_anfrage || '').trim(), steuer: (T.goo
       function skript(src) { var s = document.createElement('script'); s.async = true; s.src = src; document.head.appendChild(s); }
       function anwenden() {
         var c = window.Cookiebot && window.Cookiebot.consent; if (!c) return;
-        var stat = !!c.statistics, mkt = !!c.marketing;
-        gtag('consent', 'update', { analytics_storage: stat ? 'granted' : 'denied', ad_storage: mkt ? 'granted' : 'denied', ad_user_data: mkt ? 'granted' : 'denied', ad_personalization: 'denied' });
+        var stat = !!c.statistics, mkt = !!c.marketing, praef = !!c.preferences;
+        gtag('consent', 'update', { analytics_storage: stat ? 'granted' : 'denied', ad_storage: mkt ? 'granted' : 'denied', ad_user_data: mkt ? 'granted' : 'denied', ad_personalization: 'denied', functionality_storage: praef ? 'granted' : 'denied', personalization_storage: praef ? 'granted' : 'denied' });
         var ga = stat && ids.ga, ads = mkt && ids.ads;
         if ((ga || ads) && !geladen.gtag) { geladen.gtag = 1; gtag('js', new Date()); skript('https://www.googletagmanager.com/gtag/js?id=' + (ga ? ids.ga : ids.ads)); }
         if (ga && !geladen.ga) { geladen.ga = 1; gtag('config', ids.ga); }
