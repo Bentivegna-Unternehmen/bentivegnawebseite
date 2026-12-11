@@ -6,6 +6,8 @@
 // Google Ads und Meta-Pixel erst nach Zustimmung „Marketing“ (Cookiebot im manuellen Modus, Laden über die Cookiebot-Ereignisse).
 // Google Ads zählt Conversions nur, wenn zusätzlich zur Konto-ID ein Conversion-Label hinterlegt ist: abgeschickte Anfrage und Klick auf „Gespräch buchen“
 // (Steuerstrategie, Vermögensstrategie). Gesendet wird in src/scripts/site.ts, ebenfalls nur nach Zustimmung „Marketing“.
+// Personalisierte Werbung (Remarketing) bleibt immer aus: ad_personalization wird nie freigegeben, die Personalisierungssignale sind abgeschaltet.
+// Die Datenschutzerklärung beschreibt nur die Conversion-Messung.
 import { E } from '../lib/site';
 const T = E.tracking as Record<string, string>;
 const cb = (T.cookiebot_id || '').trim();
@@ -21,6 +23,7 @@ const conv = { anfrage: (T.google_ads_conv_anfrage || '').trim(), steuer: (T.goo
       function gtag() { dataLayer.push(arguments); }
       gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', functionality_storage: 'granted', security_storage: 'granted', wait_for_update: 500 });
       gtag('set', 'ads_data_redaction', true);
+      gtag('set', 'allow_ad_personalization_signals', false);
     </script>
     <script is:inline id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid={cb} data-blockingmode="manual" data-culture="DE" type="text/javascript"></script>
     <script is:inline define:vars={{ ids, conv }}>
@@ -29,7 +32,7 @@ const conv = { anfrage: (T.google_ads_conv_anfrage || '').trim(), steuer: (T.goo
       function anwenden() {
         var c = window.Cookiebot && window.Cookiebot.consent; if (!c) return;
         var stat = !!c.statistics, mkt = !!c.marketing;
-        gtag('consent', 'update', { analytics_storage: stat ? 'granted' : 'denied', ad_storage: mkt ? 'granted' : 'denied', ad_user_data: mkt ? 'granted' : 'denied', ad_personalization: mkt ? 'granted' : 'denied' });
+        gtag('consent', 'update', { analytics_storage: stat ? 'granted' : 'denied', ad_storage: mkt ? 'granted' : 'denied', ad_user_data: mkt ? 'granted' : 'denied', ad_personalization: 'denied' });
         var ga = stat && ids.ga, ads = mkt && ids.ads;
         if ((ga || ads) && !geladen.gtag) { geladen.gtag = 1; gtag('js', new Date()); skript('https://www.googletagmanager.com/gtag/js?id=' + (ga ? ids.ga : ids.ads)); }
         if (ga && !geladen.ga) { geladen.ga = 1; gtag('config', ids.ga); }
