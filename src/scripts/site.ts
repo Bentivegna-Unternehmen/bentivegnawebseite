@@ -11,6 +11,12 @@ window.bvTrack = function (ev, data = {}) {
     // Nur nach Zustimmung im Cookie-Banner (siehe Einwilligung.astro)
     const w = window as any, ein = w.bvEinwilligung;
     if (ein?.ga && w.gtag) w.gtag('event', ev, data);
+    // Google Ads: Conversion nur nach Zustimmung „Marketing“ und nur, wenn im Redaktionssystem ein Conversion-Label steht
+    const z = ein?.ads && w.gtag ? ein.adsZiele : null;
+    if (z) {
+      const label = ev === 'funnel_formular_abgeschickt' ? z.anfrage : /^steuer_buchen_/.test(ev) ? z.steuer : /^vermoegen_buchen_/.test(ev) ? z.vermoegen : '';
+      if (label) w.gtag('event', 'conversion', { send_to: z.id + '/' + label });
+    }
     if (ein?.px && w.fbq) {
       if (ev === 'funnel_formular_abgeschickt') w.fbq('track', 'Lead');
       else if (ev === 'bewerbung_abgeschickt') w.fbq('track', 'SubmitApplication');

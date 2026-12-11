@@ -3655,6 +3655,18 @@ collections:
         name: google_ads_id
         widget: string
         required: false
+      - label: 'Google Ads: Conversion-Label „Anfrage abgeschickt“ (Teil hinter dem Schrägstrich in AW-…/…). Leer = wird nicht gezählt'
+        name: google_ads_conv_anfrage
+        widget: string
+        required: false
+      - label: 'Google Ads: Conversion-Label „Klick auf Gespräch buchen“ Steuerstrategie. Leer = wird nicht gezählt'
+        name: google_ads_conv_steuerstrategie
+        widget: string
+        required: false
+      - label: 'Google Ads: Conversion-Label „Klick auf Gespräch buchen“ Vermögensstrategie. Leer = wird nicht gezählt'
+        name: google_ads_conv_vermoegensstrategie
+        widget: string
+        required: false
       - label: Meta-Pixel-ID (nur Ziffern), lädt nur mit Zustimmung „Marketing“
         name: meta_pixel_id
         widget: string

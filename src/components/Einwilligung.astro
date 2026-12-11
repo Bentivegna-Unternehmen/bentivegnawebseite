@@ -4,10 +4,13 @@
 // kein Google Ads und kein Meta-Pixel. Nur das Superchat-Chat-Widget lädt dann direkt; mit Cookiebot erst nach Zustimmung „Präferenzen“.
 // Mit ID: Google Consent Mode startet auf „verweigert“. Google Analytics 4 lädt erst nach Zustimmung „Statistik“,
 // Google Ads und Meta-Pixel erst nach Zustimmung „Marketing“ (Cookiebot im manuellen Modus, Laden über die Cookiebot-Ereignisse).
+// Google Ads zählt Conversions nur, wenn zusätzlich zur Konto-ID ein Conversion-Label hinterlegt ist: abgeschickte Anfrage und Klick auf „Gespräch buchen“
+// (Steuerstrategie, Vermögensstrategie). Gesendet wird in src/scripts/site.ts, ebenfalls nur nach Zustimmung „Marketing“.
 import { E } from '../lib/site';
 const T = E.tracking as Record<string, string>;
 const cb = (T.cookiebot_id || '').trim();
 const ids = { ga: (T.ga4_id || '').trim(), ads: (T.google_ads_id || '').trim(), px: (T.meta_pixel_id || '').trim(), chat: (T.superchat_key || '').trim() };
+const conv = { anfrage: (T.google_ads_conv_anfrage || '').trim(), steuer: (T.google_ads_conv_steuerstrategie || '').trim(), vermoegen: (T.google_ads_conv_vermoegensstrategie || '').trim() };
 ---
 {!cb && ids.chat && <script is:inline src={`https://widget.superchat.de/snippet.js?applicationKey=${encodeURIComponent(ids.chat)}`} referrerpolicy="no-referrer-when-downgrade" defer></script>}
 {!cb && ids.chat && <script is:inline>document.documentElement.classList.add("sc-an")</script>}
@@ -20,7 +23,7 @@ const ids = { ga: (T.ga4_id || '').trim(), ads: (T.google_ads_id || '').trim(), 
       gtag('set', 'ads_data_redaction', true);
     </script>
     <script is:inline id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid={cb} data-blockingmode="manual" data-culture="DE" type="text/javascript"></script>
-    <script is:inline define:vars={{ ids }}>
+    <script is:inline define:vars={{ ids, conv }}>
       var geladen = {};
       function skript(src) { var s = document.createElement('script'); s.async = true; s.src = src; document.head.appendChild(s); }
       function anwenden() {
@@ -39,7 +42,7 @@ const ids = { ga: (T.ga4_id || '').trim(), ads: (T.google_ads_id || '').trim(), 
         // Chat-Widget (Superchat) nach Zustimmung „Präferenzen“
         if (c.preferences && ids.chat && !geladen.chat) { geladen.chat = 1; var sc = document.createElement('script'); sc.src = 'https://widget.superchat.de/snippet.js?applicationKey=' + encodeURIComponent(ids.chat); sc.referrerPolicy = 'no-referrer-when-downgrade'; sc.async = true; document.head.appendChild(sc); document.documentElement.classList.add('sc-an'); }
         if (!mkt && window.fbq) window.fbq('consent', 'revoke');
-        window.bvEinwilligung = { statistik: stat, marketing: mkt, ga: !!(stat && geladen.ga), ads: !!(mkt && geladen.ads), px: !!(mkt && geladen.px) };
+        window.bvEinwilligung = { statistik: stat, marketing: mkt, ga: !!(stat && geladen.ga), ads: !!(mkt && geladen.ads), px: !!(mkt && geladen.px), adsZiele: mkt && geladen.ads ? { id: ids.ads, anfrage: conv.anfrage, steuer: conv.steuer, vermoegen: conv.vermoegen } : null };
       }
       ['CookiebotOnConsentReady', 'CookiebotOnAccept', 'CookiebotOnDecline'].forEach(function (ev) { window.addEventListener(ev, anwenden); });
     </script>
