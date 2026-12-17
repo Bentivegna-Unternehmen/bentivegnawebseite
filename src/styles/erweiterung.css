@@ -1261,6 +1261,10 @@ html,body{overflow-x:clip}
 .teil-thumb .teil-nr{position:absolute;left:8px;bottom:8px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .teil-liste a:has(.teil-thumb){padding:12px 20px 12px 12px}
 @media(max-width:800px){.teil-thumb{width:100%;aspect-ratio:16/9}.teil-liste a:has(.teil-thumb){padding:12px}}
+/* Eigenes Vorschaubild je Teil (fertige Titelkarte mit Schrift, 17.12.): auf allen Geräten 3:2, nie beschnitten, kein Zoom, keine Teil-Nummer darüber */
+.teil-thumb.teil-thumb--karte{aspect-ratio:3/2}
+.teil-thumb.teil-thumb--karte img{object-fit:contain}
+.teil-liste a:hover .teil-thumb.teil-thumb--karte img{transform:none}
 
 /* Eigener WhatsApp-Link + fester Termin-Button am Handy (14.11.) */
 html.sc-an .fab--link{display:none}

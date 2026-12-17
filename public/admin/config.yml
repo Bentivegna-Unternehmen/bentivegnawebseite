@@ -66,7 +66,8 @@ collections:
     format: YYYY-MM-DD
     date_format: DD.MM.YYYY
     time_format: false
-    hint: Liegt das Datum in der Zukunft, erscheint der Artikel automatisch an diesem Tag.
+    hint: 'Liegt das Datum in der Zukunft, erscheint der Artikel automatisch an diesem Tag und ist bis dahin auf der Website nicht sichtbar. Das gilt auch für Artikel, die schon online sind: Wer ihr Datum
+      nachträglich in die Zukunft setzt, nimmt sie bis dahin von der Seite.'
   - label: Als Entwurf zurückhalten
     name: entwurf
     widget: boolean
@@ -91,6 +92,13 @@ collections:
     name: bild_alt
     widget: string
     required: false
+  - label: Vorschaubild (fertige Titelkarte mit Schrift, für die Übersicht)
+    name: vorschaubild
+    widget: image
+    required: false
+    hint: 'Optional. Fertig gestaltete Titelkarte mit Schrift für die Liste „Kapitel und Teile“ auf der Übersichtsseite. Format 3:2, am besten 1500 × 1000 px als JPG, möglichst unter 300 KB. Die Website
+      legt hier nichts darüber (keine Schrift, keine Teil-Nummer) und schneidet nichts ab. Am Rechner ist die Karte in der Liste nur rund 170 px breit: wenige Worte, große Schrift. Bleibt das Feld leer,
+      zeigt die Liste wie bisher das Cover-Motiv mit der Teil-Nummer. Im Artikel und im Vorschaubild für LinkedIn und WhatsApp ändert sich nichts.'
   - label: Text
     name: body
     widget: markdown
