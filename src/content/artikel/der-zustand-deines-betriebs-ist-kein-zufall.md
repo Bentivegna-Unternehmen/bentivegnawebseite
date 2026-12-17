@@ -12,7 +12,7 @@ unterzeile: Warum dein SHK-Betrieb weniger verdient als der Betrieb nebenan, und
 bild: /uploads/artikel/teil-1-motiv.jpg
 bild_alt: Schreibtisch mit Bauplan, Füller und weißem Bauhelm vor dunkelblauem
   Hintergrund
-vorschaubild: /uploads/titelcover-vorschau-kapitel-0-teil-1-web.jpg
+vorschaubild: /uploads/kapitel-0-teil-1-vorschaubild.jpg
 aufgabe: Nenne einen Betrieb in deiner Region, von dem du weißt oder ahnst, dass
   er besser verdient als du. Schreib drei Dinge auf, die er anders macht. Keine
   Umstände, keine Vermutungen über seine Leute oder sein Glück. Nur Dinge, die
