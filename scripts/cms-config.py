@@ -81,7 +81,7 @@ art={'name':'artikel','label':'Artikel','label_singular':'Artikel','description'
   {'label':'URL-Endung','name':'url','widget':'string','hint':'Kleinbuchstaben und Bindestriche, z. B. der-zustand-deines-betriebs-ist-kein-zufall. Nach der Veröffentlichung nicht mehr ändern.','pattern':['^[a-z0-9-]+$','Nur Kleinbuchstaben, Zahlen und Bindestriche']},
   {'label':'Teil-Nummer','name':'teil','widget':'number','value_type':'int','min':1},
   {'label':'Kapitel','name':'kapitel','widget':'relation','collection':'kapitel','search_fields':['titel'],'value_field':'{{slug}}','display_fields':['Kapitel {{nummer}}: {{titel}}']},
-  {'label':'Veröffentlichen am','name':'datum','widget':'datetime','format':'YYYY-MM-DD','date_format':'DD.MM.YYYY','time_format':False,'hint':'Liegt das Datum in der Zukunft, erscheint der Artikel automatisch an diesem Tag.'},
+  {'label':'Veröffentlichen am','name':'datum','widget':'datetime','format':'YYYY-MM-DD','date_format':'DD.MM.YYYY','time_format':False,'hint':'Liegt das Datum in der Zukunft, erscheint der Artikel automatisch an diesem Tag und ist bis dahin auf der Website nicht sichtbar. Das gilt auch für Artikel, die schon online sind: Wer ihr Datum nachträglich in die Zukunft setzt, nimmt sie bis dahin von der Seite.'},
   {'label':'Als Entwurf zurückhalten','name':'entwurf','widget':'boolean','default':False,'required':False},
   {'label':'Einleitung (kursiv unter dem Titel)','name':'lead','widget':'text','required':False},
   {'label':'Unterzeile im Cover (Klick-Titel)','name':'unterzeile','widget':'string','required':False,'hint':'Steht kursiv unter dem Titel im Cover, z. B. „Warum dein SHK-Betrieb weniger verdient als der Betrieb nebenan, und was das mit dir zu tun hat.“'},

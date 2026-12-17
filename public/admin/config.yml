@@ -66,7 +66,8 @@ collections:
     format: YYYY-MM-DD
     date_format: DD.MM.YYYY
     time_format: false
-    hint: Liegt das Datum in der Zukunft, erscheint der Artikel automatisch an diesem Tag.
+    hint: 'Liegt das Datum in der Zukunft, erscheint der Artikel automatisch an diesem Tag und ist bis dahin auf der Website nicht sichtbar. Das gilt auch für Artikel, die schon online sind: Wer ihr Datum
+      nachträglich in die Zukunft setzt, nimmt sie bis dahin von der Seite.'
   - label: Als Entwurf zurückhalten
     name: entwurf
     widget: boolean
