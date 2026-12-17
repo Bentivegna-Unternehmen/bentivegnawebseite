@@ -69,7 +69,7 @@ def filecoll(name,label,path,desc):
         if x['widget']=='object': x['collapsed']=True
     return {'name':name,'label':label,'description':desc,'editor':{'preview':False},'files':[{'name':name,'label':label,'file':path,'format':'json','fields':fl}]}
 cfg={
- 'backend':{'name':'github','repo':'Bentivegna-Unternehmen/bentivegna','branch':'main','commit_messages':{'create':'Neu: {{collection}} „{{slug}}“','update':'Geändert: {{collection}} „{{slug}}“','delete':'Gelöscht: {{collection}} „{{slug}}“','uploadMedia':'Bild hochgeladen: {{path}}','deleteMedia':'Bild gelöscht: {{path}}'}},
+ 'backend':{'name':'github','repo':'Bentivegna-Unternehmen/bentivegnawebseite','branch':'main','commit_messages':{'create':'Neu: {{collection}} „{{slug}}“','update':'Geändert: {{collection}} „{{slug}}“','delete':'Gelöscht: {{collection}} „{{slug}}“','uploadMedia':'Bild hochgeladen: {{path}}','deleteMedia':'Bild gelöscht: {{path}}'}},
  'publish_mode':'editorial_workflow','locale':'de','site_url':'https://www.shk-steuerberater.de','display_url':'https://www.shk-steuerberater.de',
  'logo_url':'/uploads/logos/logo-quer.svg','media_folder':'public/uploads','public_folder':'/uploads','show_preview_links':True,
  'collections':[]}
@@ -87,6 +87,7 @@ art={'name':'artikel','label':'Artikel','label_singular':'Artikel','description'
   {'label':'Unterzeile im Cover (Klick-Titel)','name':'unterzeile','widget':'string','required':False,'hint':'Steht kursiv unter dem Titel im Cover, z. B. „Warum dein SHK-Betrieb weniger verdient als der Betrieb nebenan, und was das mit dir zu tun hat.“'},
   {'label':'Cover-Motiv (ohne Text)','name':'bild','widget':'image','required':False,'hint':'Nur das Hintergrundbild, ohne Schrift und Logo. Mindestens 2000 px breit, wichtige Bildteile eher rechts, links bleibt Platz für den Text. Badge, Titel, Unterzeile, Kapitel und Logo setzt die Website automatisch darüber. Daraus entsteht auch das Vorschaubild für LinkedIn, WhatsApp und Facebook. Ohne Motiv erscheint eine Titelkarte.'},
   {'label':'Bildbeschreibung (Alt-Text)','name':'bild_alt','widget':'string','required':False},
+  {'label':'Vorschaubild (fertige Titelkarte mit Schrift, für die Übersicht)','name':'vorschaubild','widget':'image','required':False,'hint':'Optional. Fertig gestaltete Titelkarte mit Schrift für die Liste „Kapitel und Teile“ auf der Übersichtsseite. Format 3:2, am besten 1500 × 1000 px als JPG, möglichst unter 300 KB. Die Website legt hier nichts darüber (keine Schrift, keine Teil-Nummer) und schneidet nichts ab. Am Rechner ist die Karte in der Liste nur rund 170 px breit: wenige Worte, große Schrift. Bleibt das Feld leer, zeigt die Liste wie bisher das Cover-Motiv mit der Teil-Nummer. Im Artikel und im Vorschaubild für LinkedIn und WhatsApp ändert sich nichts.'},
   {'label':'Text','name':'body','widget':'markdown','buttons':['bold','italic','link','heading-two','heading-three','quote','bulleted-list','numbered-list'],'editor_components':[],'hint':'Zwischenüberschriften als H2. Texte aus Word einfach einfügen.'},
   {'label':'Box „Deine Aufgabe für diese Woche“','name':'aufgabe','widget':'text','required':False},
   {'label':'Aufgabe vor dem letzten Abschnitt („Wie es weitergeht“) zeigen','name':'aufgabe_vor_ausblick','widget':'boolean','default':True,'required':False},

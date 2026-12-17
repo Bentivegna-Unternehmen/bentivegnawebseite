@@ -14,6 +14,8 @@ const artikel = defineCollection({
     entwurf: z.boolean().optional().default(false),
     bild: z.string().optional().default(''),
     bild_alt: z.string().optional().default(''),
+    // Fertig gestaltete Titelkarte (mit Schrift) für die Liste „Kapitel und Teile“. Leer = Cover-Motiv wie bisher.
+    vorschaubild: z.string().optional().default(''),
     aufgabe: z.string().optional().default(''),
     aufgabe_vor_ausblick: z.boolean().optional().default(true),
     lesezeit: z.number().optional(),

@@ -16,6 +16,8 @@ const kapVon = (a) => kapitel.find((x) => x.id === a.data.kapitel);
 const kapitelName = (a) => { const k = kapVon(a); return k ? (k.data.ohne_nummer ? k.data.titel : `Kapitel ${k.data.nummer} · ${k.data.titel}`) : ''; };
 // Ohne eigenes Bild gilt das Motiv des Kapitels.
 const bildVon = (a) => a.data.bild || kapVon(a)?.data.bild || '';
+// Eigenes Vorschaubild (fertige Titelkarte mit Schrift) nur für die Liste; ohne gilt das Motiv wie bisher.
+const karteVon = (a) => (a.data.vorschaubild || '').trim();
 // Gliederung: geplante Teile je Kapitel. Veröffentlichte Teile sind verlinkt, alle anderen ausgegraut.
 const zeilen = (k, liste) => {
   const plan = (k.data.teile || []).map((t) => ({ nr: t.nr, titel: t.titel, a: liste.find((x) => x.data.teil === t.nr) || null }));
@@ -86,7 +88,9 @@ const ld = {
               <ol class="teil-liste">
                 {zeilen(k, liste).map((z) => z.a ? (
                   <li><a href={u(`/der-chef-auf-der-baustelle/${z.a.id}/`)}>
-                    {bildVon(z.a) ? (
+                    {karteVon(z.a) ? (
+                      <span class="teil-thumb teil-thumb--karte"><img src={u(karteVon(z.a))} alt="" loading="lazy" decoding="async" width="1500" height="1000"></span>
+                    ) : bildVon(z.a) ? (
                       <span class="teil-thumb"><img src={u(bildVon(z.a))} alt="" loading="lazy" decoding="async" width="300" height="190"><span class="teil-nr">Teil {z.a.data.teil}</span></span>
                     ) : <span class="teil-nr">Teil {z.a.data.teil}</span>}
                     <span class="teil-txt"><b>{z.a.data.titel}</b><small>{z.a.data.lead}</small></span>
