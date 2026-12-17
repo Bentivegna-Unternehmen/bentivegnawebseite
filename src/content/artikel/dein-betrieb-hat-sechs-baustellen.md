@@ -3,17 +3,28 @@ titel: Dein Betrieb hat sechs Baustellen und eine Reihenfolge
 url: dein-betrieb-hat-sechs-baustellen
 teil: 2
 kapitel: grundlagen
-lead: Jedes Problem in deinem Betrieb hängt an einem anderen; wer an der dringendsten Stelle anfängt statt an der ersten, arbeitet viel und ändert nichts.
-datum: 2026-11-02
+datum: 2027-01-12
 entwurf: false
+lead: Jedes Problem in deinem Betrieb hängt an einem anderen; wer an der
+  dringendsten Stelle anfängt statt an der ersten, arbeitet viel und ändert
+  nichts.
 bild: /uploads/artikel/teil-1-motiv.jpg
-bild_alt: Schreibtisch mit Bauplan, Füller und weißem Bauhelm vor dunkelblauem Hintergrund
-lesezeit: 6
+bild_alt: Schreibtisch mit Bauplan, Füller und weißem Bauhelm vor dunkelblauem
+  Hintergrund
+aufgabe: "Schreib die sechs Baustellen untereinander. Markiere, wo du im letzten
+  Jahr Geld und Zeit reingesteckt hast: Software, Einstellungen, Werbung,
+  Fahrzeuge. Dann markiere, wo es in der Reihenfolge am weitesten vorne klemmt.
+  Wenn die beiden Markierungen nicht an derselben Stelle stehen, weißt du jetzt,
+  warum sich so wenig bewegt hat."
 aufgabe_vor_ausblick: true
-aufgabe: "Schreib die sechs Baustellen untereinander. Markiere, wo du im letzten Jahr Geld und Zeit reingesteckt hast: Software, Einstellungen, Werbung, Fahrzeuge. Dann markiere, wo es in der Reihenfolge am weitesten vorne klemmt. Wenn die beiden Markierungen nicht an derselben Stelle stehen, weißt du jetzt, warum sich so wenig bewegt hat."
-meta_titel: "Warum die neue Software dein Chaos nicht löst: Die sechs Baustellen eines SHK-Betriebs und ihre Reihenfolge"
-meta_beschreibung: "Software vor Prozessen, Monteure vor Preisen: Warum die meisten SHK-Betriebe an der falschen Stelle anfangen. Die sechs Baustellen eines Betriebs, wie sie zusammenhängen, und in welcher Reihenfolge man sie anpackt."
+meta_titel: "Warum die neue Software dein Chaos nicht löst: Die sechs Baustellen
+  eines SHK-Betriebs und ihre Reihenfolge"
+meta_beschreibung: "Software vor Prozessen, Monteure vor Preisen: Warum die
+  meisten SHK-Betriebe an der falschen Stelle anfangen. Die sechs Baustellen
+  eines Betriebs, wie sie zusammenhängen, und in welcher Reihenfolge man sie
+  anpackt."
 suchbegriff: SHK-Betrieb führen
+lesezeit: 6
 audio: ""
 ---
 
