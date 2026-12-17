@@ -3,17 +3,28 @@ titel: "Selbstcheck: Wo stehst du auf der Skala von 1 bis 10?"
 url: selbstcheck-wo-stehst-du
 teil: 3
 kapitel: grundlagen
-lead: Bevor du an deinem Betrieb drehst, gibst du dir auf sechs Baustellen eine ehrliche Note; das dauert zehn Minuten, und in sechs Monaten schaust du nach, ob sich die Zahlen bewegt haben.
 datum: 2026-11-02
 entwurf: false
+lead: Bevor du an deinem Betrieb drehst, gibst du dir auf sechs Baustellen eine
+  ehrliche Note; das dauert zehn Minuten, und in sechs Monaten schaust du nach,
+  ob sich die Zahlen bewegt haben.
 bild: /uploads/artikel/teil-1-motiv.jpg
-bild_alt: Schreibtisch mit Bauplan, Füller und weißem Bauhelm vor dunkelblauem Hintergrund
-lesezeit: 7
+bild_alt: Schreibtisch mit Bauplan, Füller und weißem Bauhelm vor dunkelblauem
+  Hintergrund
+vorschaubild: /uploads/kapitel-0-teil-3-vorschaubild.jpg
+aufgabe: "Trag die sechs Ist-Zahlen ein, heute, nicht am Wochenende. Setz die
+  Ziele für die ersten zwei Baustellen. Mach ein Foto von dem Blatt. Dann öffne
+  deinen Kalender und trag dir einen Termin in genau sechs Monaten ein:
+  „Selbstcheck wiederholen“. Das ist die einzige Verabredung in diesem Buch, die
+  du mit dir selbst triffst, und die wichtigste."
 aufgabe_vor_ausblick: true
-aufgabe: "Trag die sechs Ist-Zahlen ein, heute, nicht am Wochenende. Setz die Ziele für die ersten zwei Baustellen. Mach ein Foto von dem Blatt. Dann öffne deinen Kalender und trag dir einen Termin in genau sechs Monaten ein: „Selbstcheck wiederholen“. Das ist die einzige Verabredung in diesem Buch, die du mit dir selbst triffst, und die wichtigste."
-meta_titel: "Selbstcheck für SHK-Unternehmer: Wo steht dein Betrieb wirklich? Sechs Fragen, eine Skala von 1 bis 10"
-meta_beschreibung: "Die meisten Inhaber geben ihrem Betrieb bessere Noten, als die Zahlen hergeben. Sechs Fragen mit klaren Ankern zeigen, wo dein SHK-Betrieb wirklich steht, und wo du in sechs Monaten stehen kannst."
+meta_titel: "Selbstcheck für SHK-Unternehmer: Wo steht dein Betrieb wirklich?
+  Sechs Fragen, eine Skala von 1 bis 10"
+meta_beschreibung: Die meisten Inhaber geben ihrem Betrieb bessere Noten, als
+  die Zahlen hergeben. Sechs Fragen mit klaren Ankern zeigen, wo dein
+  SHK-Betrieb wirklich steht, und wo du in sechs Monaten stehen kannst.
 suchbegriff: SHK-Betrieb Selbstcheck
+lesezeit: 7
 audio: ""
 ---
 
