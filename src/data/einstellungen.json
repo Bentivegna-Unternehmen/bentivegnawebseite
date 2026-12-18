@@ -1,22 +1,6 @@
 {
   "firma": "Bentivegna Unternehmerberatung & Steuerstrategie",
-  "claim": "Unternehmerberatung & Steuerstrategie",
-  "strasse": "Krummebergstraße 1",
-  "plz_ort": "88662 Überlingen",
-  "telefon": "+49 7551 8411 0",
-  "erreichbar": "telefonisch Mo–Fr 9 bis 16 Uhr",
-  "email": "ueberlingen@lorbes.de",
-  "whatsapp": "+49 7551 8411 0",
   "youtube": "https://www.youtube.com/channel/UC3EWTVvsQsLxDs94vO5GWdg",
-  "youtube_titel": "Steueroptimierung für Unternehmer",
-  "social": {
-    "instagram": "https://www.instagram.com/steuerrechtbodensee/",
-    "facebook": "https://www.facebook.com/steuerrecht.ueberlingen",
-    "linkedin": "https://www.linkedin.com/company/bentivegna-%C3%BCberlingen",
-    "kununu_url": "https://www.kununu.com/de/bentivegna-steuerrecht1"
-  },
-  "steuerstrategie_url": "/steuerstrategie/",
-  "vermoegensstrategie_url": "/vermoegensstrategie/",
   "bewertungen": {
     "trustpilot_aktiv": false,
     "trustpilot_wert": "",
@@ -27,27 +11,39 @@
     "google_anzahl": "",
     "google_url": ""
   },
+  "erreichbar": "telefonisch Mo–Fr 9 bis 16 Uhr",
   "karriere": {
     "kontakt_name": "Christine Hanss",
     "kontakt_email": "karriere-bentivegna@lorbes.de",
     "kontakt_telefon": "+49 7551 8411 0",
     "whatsapp": ""
   },
+  "youtube_titel": "Steueroptimierung für Unternehmer",
+  "social": {
+    "instagram": "https://www.instagram.com/bentivegna.beratung/",
+    "facebook": "https://www.facebook.com/steuerrecht.ueberlingen",
+    "linkedin": "https://www.linkedin.com/company/bentivegna-%C3%BCberlingen",
+    "kununu_url": "https://www.kununu.com/de/bentivegna-steuerrecht1"
+  },
+  "vermoegensstrategie_url": "/vermoegensstrategie/",
+  "plz_ort": "88662 Überlingen",
+  "whatsapp": "+49 7551 8411 0",
+  "steuerstrategie_url": "/steuerstrategie/",
+  "strasse": "Krummebergstraße 1",
   "tracking": {
-    "cookiebot_id": "dc63cfba-95dd-461e-99a9-319a0e63ba13",
     "ga4_id": "G-ZKZKK9BBRD",
-    "google_ads_id": "AW-10888807104",
-    "google_ads_conv_anfrage": "X_x1CM7BocodEMCFmMgo",
-    "google_ads_conv_steuerstrategie": "sKH7CNHBocodEMCFmMgo",
-    "google_ads_conv_vermoegensstrategie": "",
-    "meta_pixel_id": "",
     "matomo_url": "",
     "matomo_site_id": "",
-    "superchat_key": "WCJWZ1Ndlj0Bzm6DEXqLgRKya8"
+    "google_ads_conv_vermoegensstrategie": "",
+    "google_ads_conv_steuerstrategie": "sKH7CNHBocodEMCFmMgo",
+    "meta_pixel_id": "",
+    "google_ads_conv_anfrage": "X_x1CM7BocodEMCFmMgo",
+    "google_ads_id": "AW-10888807104",
+    "superchat_key": "WCJWZ1Ndlj0Bzm6DEXqLgRKya8",
+    "cookiebot_id": "dc63cfba-95dd-461e-99a9-319a0e63ba13"
   },
-  "seo": {
-    "standard_bild": "/uploads/og-shk-steuerberater.jpg"
-  },
+  "telefon": "+49 7551 8411 0",
+  "claim": "Unternehmerberatung & Steuerstrategie",
   "oeffnungszeiten": [
     {
       "tage": [
@@ -66,5 +62,9 @@
       "von": "09:00",
       "bis": "12:00"
     }
-  ]
+  ],
+  "email": "ueberlingen@lorbes.de",
+  "seo": {
+    "standard_bild": "/uploads/og-shk-steuerberater.jpg"
+  }
 }
