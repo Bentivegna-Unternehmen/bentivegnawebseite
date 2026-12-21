@@ -8,6 +8,7 @@ entwurf: false
 lead: Jedes Problem in deinem Betrieb hängt an einem anderen; wer an der
   dringendsten Stelle anfängt statt an der ersten, arbeitet viel und ändert
   nichts.
+unterzeile: Warum die neue Software das Chaos in deinem SHK-Betrieb nicht löst.
 bild: /uploads/artikel/teil-1-motiv.jpg
 bild_alt: Schreibtisch mit Bauplan, Füller und weißem Bauhelm vor dunkelblauem
   Hintergrund

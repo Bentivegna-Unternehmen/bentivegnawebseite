@@ -8,6 +8,7 @@ entwurf: false
 lead: Bevor du an deinem Betrieb drehst, gibst du dir auf sechs Baustellen eine
   ehrliche Note; das dauert zehn Minuten, und in sechs Monaten schaust du nach,
   ob sich die Zahlen bewegt haben.
+unterzeile: Sechs Fragen zeigen, wo dein SHK-Betrieb wirklich steht.
 bild: /uploads/artikel/teil-1-motiv.jpg
 bild_alt: Schreibtisch mit Bauplan, Füller und weißem Bauhelm vor dunkelblauem
   Hintergrund
