@@ -27,6 +27,7 @@ const intern = (z: string) => z.startsWith('/');
           <div class="fn-prog" aria-hidden="true"><span id="fnBar"></span></div>
           <span class="fn-count" id="fnCount">Schritt 1 von 5</span>
         </div>
+        <noscript><p class="fn-nojs">Die Anfrage läuft über fünf kurze Fragen und braucht dafür JavaScript. Du erreichst uns auch direkt: Telefon {E.telefon} oder E-Mail <a href={`mailto:${E.email}`}>{E.email}</a>.</p></noscript>
 
         {Object.entries(F.schritte).map(([id, s]) => (
           <div class="fn-screen" data-s={id} data-nr={schrittNr[id]} hidden>
@@ -75,7 +76,8 @@ const intern = (z: string) => z.startsWith('/');
           </div>
         </div>
 
-        <div class="fn-screen" data-s="form">
+        {/* Das Formular ist nur über die Schritte erreichbar: im HTML versteckt, das Skript öffnet es am Ende des Fragenwegs */}
+        <div class="fn-screen" data-s="form" hidden>
           <h2 class="fn-frage" tabindex="-1">{F.formular.titel}</h2>
           <form name="anfrage" method="POST" data-netlify="true" netlify-honeypot="bot-feld" action={u('/anfrage/danke/')} id="fnForm" class="fn-form">
             <input type="hidden" name="form-name" value="anfrage">
@@ -175,6 +177,8 @@ const intern = (z: string) => z.startsWith('/');
   .chk a{color:var(--navy);text-decoration:underline}
   .hp-feld{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
   .fn-screen[hidden]{display:none!important}
+  .fn-nojs{color:var(--muted);font-size:1.06rem;line-height:1.6}
+  .fn-nojs a{color:var(--navy);text-decoration:underline}
   .page-funnel .fab{display:none}
   @media(max-width:640px){.fn{padding:118px 0 60px}.fn-card{padding:20px 18px 26px;border-radius:14px}.fn-row{grid-template-columns:1fr}.fn-opt{padding:16px}.fn-wm{width:260px;right:-90px}}
 </style>
@@ -189,6 +193,7 @@ const intern = (z: string) => z.startsWith('/');
   const verlauf: string[] = [];
   let aktuell = 's1';
   let lane = '';
+  let formOffen = false; // erst wahr, wenn der Fragenweg bis zum Formular durchlaufen ist
   const track = (ev: string, data: Record<string, unknown> = {}) => window.bvTrack?.(ev, data);
 
   function zeige(id: string, merken = true) {
@@ -221,6 +226,7 @@ const intern = (z: string) => z.startsWith('/');
     set('umsatz', a.s3?.text);
     set('phase', a.s4?.text);
     set('arbeitsweise', a.s5?.text);
+    formOffen = true;
     zeige('form');
   }
 
@@ -273,13 +279,14 @@ const intern = (z: string) => z.startsWith('/');
     if (opt) {
       const schritt = opt.closest<HTMLElement>('.fn-screen')!.dataset.s!;
       a[schritt] = { wert: opt.dataset.wert!, text: opt.dataset.text! };
-      if (schritt === 's1') { delete a.s2; delete a.s2p; delete a.s3; delete a.s4; delete a.s5; lane = ''; }
+      if (schritt === 's1') { delete a.s2; delete a.s2p; delete a.s3; delete a.s4; delete a.s5; lane = ''; formOffen = false; }
       weiter(schritt, opt.dataset.wert!);
       return;
     }
     const geh = (e.target as HTMLElement).closest<HTMLElement>('[data-geh]');
     if (geh) {
       const ziel = geh.dataset.geh!;
+      if (ziel === 'form') return formular();
       zeige(ziel);
     }
   });
@@ -287,6 +294,8 @@ const intern = (z: string) => z.startsWith('/');
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    // Schutz vor Einsendungen am Fragenweg vorbei (Bots füllen das Formular direkt aus): dann zurück zu Schritt 1, nichts wird gesendet
+    if (!formOffen) { verlauf.length = 0; zeige('s1', false); return; }
     const btn = form.querySelector('button[type=submit]') as HTMLButtonElement;
     btn.disabled = true;
     try {
